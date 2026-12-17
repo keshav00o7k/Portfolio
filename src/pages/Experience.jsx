@@ -8,7 +8,14 @@ const Experience = () => {
       {experienceList.map((exp, idx) => (
         <div key={exp.id || idx} className="mb-6 sm:mb-10">
           <h2 style={{ marginBottom: '0.2em' }}>
-            {exp.role} — {exp.company}
+            {exp.role} —{' '}
+            {exp.companyUrl ? (
+              <a href={exp.companyUrl} target="_blank" rel="noopener noreferrer">
+                {exp.company}
+              </a>
+            ) : (
+              exp.company
+            )}
           </h2>
           <p style={{ margin: '0 0 0.5em', color: 'var(--global-text-color-light)', fontStyle: 'italic' }}>
             {exp.type} · {exp.location} · {exp.duration}

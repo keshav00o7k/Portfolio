@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { personalInfo, educationInfo, experienceList, projectList } from '../data/portfolioData';
+import { personalInfo, educationInfo, experienceList, projectList, achievementsList } from '../data/portfolioData';
 import HeroCanvas from '../components/HeroCanvas.jsx';
 import ImpactMetrics from '../components/ImpactMetrics.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
@@ -58,7 +58,7 @@ const About = () => {
               letterSpacing: '-0.01em',
             }}
           >
-            Full-Stack Developer &amp; Computer Vision Engineer
+            {personalInfo.title}
           </h1>
 
           <p style={{ fontSize: '1rem', lineHeight: '1.68', marginBottom: '1rem', color: 'var(--global-text-color)' }}>
@@ -107,9 +107,6 @@ const About = () => {
             {educationInfo.cgpa && (
               <span> · CGPA: {educationInfo.cgpa}</span>
             )}
-            <p style={{ margin: '0.3em 0 0', fontSize: '0.9em', color: 'var(--global-text-color-light)' }}>
-              <strong>Core Coursework:</strong> {educationInfo.coursework.join(', ')}.
-            </p>
           </li>
         </ul>
       </RevealSection>
@@ -184,6 +181,30 @@ const About = () => {
               <ProjectCard key={proj.slug} project={proj} index={idx + 1} headingLevel="h3" />
             ))}
         </div>
+      </RevealSection>
+
+      {/* Achievements */}
+      <RevealSection delay={80}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1.8rem', marginBottom: '0.75rem', borderBottom: '1px solid var(--global-border-color)', paddingBottom: '0.35rem' }}>
+          <h2 id="achievements" style={{ margin: 0, borderBottom: 'none', paddingBottom: 0 }}>
+            Achievements
+          </h2>
+        </div>
+        {achievementsList.map((ach, idx) => (
+          <div key={idx} className="project-card" style={{ marginBottom: '1rem' }}>
+            <div className="project-card__top">
+              <h3 className="project-card__title">{ach.title}</h3>
+            </div>
+            <p className="project-card__desc">{ach.organizer}</p>
+            <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
+              {ach.milestones.map((item, mIdx) => (
+                <li key={mIdx} style={{ fontSize: '0.9rem', marginBottom: '0.25rem' }}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </RevealSection>
 
       {/* Bottom Contact CTA (Clean Divider — No Box) */}
